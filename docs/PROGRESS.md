@@ -16,9 +16,11 @@ Plan and decisions: athera-infra `docs/DECISIONS.md` (2026-12-09, demo client `b
 
 - 2026-12-09 Phase 5 ✅ "Akun Athera": athera-erp `v0.3.0` (API `/athera/account/v1`, PR #10) + athera-odoo-shared `v0.5.0` (`athera_account`, PR #11) deployed; `athera_account` installed on `bct_prod`; key via athera-erp `deploy/erp/account-key.sh bct`. E2E (2026-12-09): `odoo shell` in `bct_prod` calls `fetch_account` with the stored key → https://erp.athera-digital.com returns PT BCT, instance bct, `SUB/2026/0003` active with ATH-ERP/INSIGHT/ANALYTICS at 0 (Insight link https://insight.athera-digital.com), 0 posted invoices; page template renders (contract, `Rp 0`, Insight link); wrong key → "belum terhubung"; menu group = Administrator only; anonymous `GET /athera_account` → 303 login.
 
+- 2026-12-09 ATH-ANALYTICS App Link = https://analytics.athera-digital.com (login page until Phase 7 SSO).
+- 2026-12-09 Phase 6 ✅ Insight: owner ran insight `install.sh bct=bct_prod`, `odoo-sso.sh bct /srv/athera/odoo-saas/shared bct_prod`, `IMAGE_TAG=v0.1.3 docker compose up -d` (web + etl recreated). E2E (2026-12-09): ETL after restart: tenant bct companies 1, partners 28, products 20, sales_lines 606, invoices 335, gl_lines 2,347 (= seed), 0 ERROR/Traceback; `bct_prod` athera_insight 20.0.1.0.0, tenant bct, admin in group, menu *Insight*; SSO token from `bct_prod` → `POST https://insight.athera-digital.com/sso` → 303 `/sales`; dashboards: sales 90 d Rp 2.760.025.000 / 70 orders, open AR Rp 725.901.150 / 19 invoices (= seed), P&L 2026 revenue Rp 10.325.205.000, expense Rp 8.632.787.917; replay → `/login?error=sso`.
+
 **Next:**
-1. Phase 6: Insight login + tenant `bct` (insight `install.sh` + `odoo-sso.sh` for `bct_prod`, ETL picks up `bct`); then set an App Link on ATH-ERP/ATH-ANALYTICS when they have one.
-2. Phase 7: Analytics login + Odoo pull.
+1. Phase 7: Analytics login from Odoo (SSO like Insight) + GL/TB pull from `bct_prod` by API.
 
 **Blockers / questions:**
 - —
