@@ -14,9 +14,11 @@ Plan and decisions: athera-infra `docs/DECISIONS.md` (2026-12-09, demo client `b
 
 - 2026-12-09 Phase 4 ✅ subscription in Athera ERP: `scripts/subscription.sh` → `subscription.py` via `odoo shell` on `erp-odoo-1`/`athera_erp` (idempotent; dry run with rollback first). Created products ATH-ERP / ATH-INSIGHT / ATH-ANALYTICS (service, license type subscription, monthly, list price 0), customer "PT BCT" (company, ID), client instance `bct` (shared, `bct_prod`, `bct.athera-digital.com`, status active) and contract `SUB/2026/0003` with the 3 lines at price 0, activated. Check (odoo shell): 1 contract `active`, partner PT BCT, instance bct, total 0, next invoice 2026-12-09; re-run → same contract, no duplicates. Note: the daily cron will create a 0-amount draft invoice each month (draft = no reminders/grace); SUB/2026/0001–0002 numbers were consumed by the rolled-back dry runs.
 
+- 2026-12-09 Phase 5 ✅ "Akun Athera": athera-erp `v0.3.0` (API `/athera/account/v1`, PR #10) + athera-odoo-shared `v0.5.0` (`athera_account`, PR #11) deployed; `athera_account` installed on `bct_prod`; key via athera-erp `deploy/erp/account-key.sh bct`. E2E (2026-12-09): `odoo shell` in `bct_prod` calls `fetch_account` with the stored key → https://erp.athera-digital.com returns PT BCT, instance bct, `SUB/2026/0003` active with ATH-ERP/INSIGHT/ANALYTICS at 0 (Insight link https://insight.athera-digital.com), 0 posted invoices; page template renders (contract, `Rp 0`, Insight link); wrong key → "belum terhubung"; menu group = Administrator only; anonymous `GET /athera_account` → 303 login.
+
 **Next:**
-1. Phase 5: "Akun Athera" page in `bct_prod` (read from Athera ERP over JSON-RPC with a per-client read-only integration key).
-2. Phase 6 needs the ETL to pick up tenant `bct` (insight `install.sh` + `odoo-sso.sh` for `bct_prod`).
+1. Phase 6: Insight login + tenant `bct` (insight `install.sh` + `odoo-sso.sh` for `bct_prod`, ETL picks up `bct`); then set an App Link on ATH-ERP/ATH-ANALYTICS when they have one.
+2. Phase 7: Analytics login + Odoo pull.
 
 **Blockers / questions:**
 - —
