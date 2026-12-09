@@ -9,9 +9,12 @@ Plan and decisions: athera-infra `docs/DECISIONS.md` (2026-12-09, demo client `b
 - 2026-12-09 Phase 2 (code): `athera_gl_tb` in athera-odoo-shared PR #9 — wizard Accounting → Reporting → *Buku Besar & Neraca Saldo* (XLSX) + JSON-2 API; `make lint` passed, `make test` 0 failed (TB debit = credit).
 - 2026-12-09 Phase 2 ✅ `v0.4.0` deployed (run 48222825325; 1st attempt SSH timeout from runner, rerun OK after owner approval): `odoo-shared-odoo-1` healthy on `athera-odoo:20.0-0.4.0` (`sha256:0e8faffb…da875d9` = pushed digest); bct + demo login 200. `-i athera_gl_tb` on `bct_prod` → installed 20.0.1.0.0; odoo shell as admin: menu present, TB 2026 IDR balanced (0 rows, 0 posted lines yet), XLSX starts with `PK`. Real TB check after Phase 3 seed.
 
+- 2026-12-09 Owner logged in at https://bct.athera-digital.com with the email + temporary password.
+- 2026-12-09 Phase 3 ✅ demo seed: `scripts/seed.sh` → `seed.py` via `odoo shell` (deterministic, once per DB: marker `athera_demo.bct_seeded`). Fictitious 1 Jan–30 Nov 2026: opening balance (cash, bank, inventory with matching quants, 4 fixed assets + accumulated depreciation, bank loan, capital, retained earnings), 15 customers, 5 goods vendors + 3 expense vendors, 14 storable + 6 service products; sales order → delivery → invoice → payment, purchase order → receipt → bill → payment, rent/electricity/internet bills, payroll + PPh 21/BPJS remittance, depreciation, loan instalments, bank fees, interest income, monthly VAT settlement, periodic inventory closing; planted anomalies (Sunday round entry, 100 M round consultant fee on 30 Sep, 75 M accrued sales on 30 Nov, Saturday entry without description, cash → sales without invoice, two vendor bills with the same vendor/date/amount). BNK1 payment methods post straight to Bank. Tested first on a throwaway Odoo (athera-odoo 20.0-0.4.0 + Postgres tmpfs, ~2 min), re-run → "already done", then on `bct_prod`. Check (odoo shell, `athera.gl.tb.report.trial_balance` 2026-01-01..2026-11-30): debit = credit 43,657,436,517, closing 14,400,760,000 each side, 39 accounts; 2,347 GL lines / 732 posted moves, dates 2026-01-01..2026-11-30; 252 invoices, 5 credit notes, 78 bills; open AR 19 / 725,901,150 (Jul–Sep overdue + Oct–Nov), open AP 757,697,100 (Nov bills + 2 duplicates); 256 SO + 11 quotations + 9 to invoice, 43 PO; 0 negative quants, inventory GL 1,054,600,000 = stock value; 291 pickings done.
+
 **Next:**
-1. Owner: log in at https://bct.athera-digital.com with the email + temporary password, change it (Preferences → Change password).
-2. Phase 3: demo seed — check: TB for the seeded period debit = credit and non-empty.
+1. Phase 4: subscription for `bct` in Athera ERP (contract, 3 lines at price 0, client instance) — check: contract `active` in `athera_erp`.
+2. Phase 6 needs the ETL to pick up tenant `bct` (insight `install.sh` + `odoo-sso.sh` for `bct_prod`).
 
 **Blockers / questions:**
 - —
