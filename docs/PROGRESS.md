@@ -23,7 +23,7 @@ Plan and decisions: athera-infra `docs/DECISIONS.md` (2026-12-09, demo client `b
 
 **Next:**
 1. Owner: confirm the mapping of the two pulled uploads (engagement "PT BCT FY2026 (demo)" → data tab), try the "Akun Odoo" login tab with the bct admin password, change the bct admin temporary password.
-2. Separate task (infra DECISIONS 2026-12-12): `athera_gl_tb` XLSX in the Analytics template format.
+2. Owner: in bct Odoo → Accounting → Reporting → *Buku Besar & Neraca Saldo*, download *Neraca Saldo (Analytics)* + *Buku Besar (Analytics)* and upload them to the bct engagement (live since 2026-12-13, odoo-shared `v0.7.0`; shell check TB 39 accounts, GL 2,347 lines, Dr = Cr = 43,657,436,517).
 
 **Blockers / questions:**
 - —
