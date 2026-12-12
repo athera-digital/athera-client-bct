@@ -19,8 +19,12 @@ Plan and decisions: athera-infra `docs/DECISIONS.md` (2026-12-09, demo client `b
 - 2026-12-09 ATH-ANALYTICS App Link = https://analytics.athera-digital.com (login page until Phase 7 SSO).
 - 2026-12-09 Phase 6 ✅ Insight: owner ran insight `install.sh bct=bct_prod`, `odoo-sso.sh bct /srv/athera/odoo-saas/shared bct_prod`, `IMAGE_TAG=v0.1.3 docker compose up -d` (web + etl recreated). E2E (2026-12-09): ETL after restart: tenant bct companies 1, partners 28, products 20, sales_lines 606, invoices 335, gl_lines 2,347 (= seed), 0 ERROR/Traceback; `bct_prod` athera_insight 20.0.1.0.0, tenant bct, admin in group, menu *Insight*; SSO token from `bct_prod` → `POST https://insight.athera-digital.com/sso` → 303 `/sales`; dashboards: sales 90 d Rp 2.760.025.000 / 70 orders, open AR Rp 725.901.150 / 19 invoices (= seed), P&L 2026 revenue Rp 10.325.205.000, expense Rp 8.632.787.917; replay → `/login?error=sso`.
 
+**In progress (Phase 7, 3 PRs; decisions in athera-infra DECISIONS 2026-12-12):**
+- 2026-12-12 PR 1/3 ✅ code: athera-odoo-shared #13 `athera_analytics` (menu SSO → `<url>/sso`, `POST /athera_analytics/api` ops `verify` / `trial_balance` / `general_ledger`, signed `ait1` tokens, groups Analytics User/Admin); `make test` 0 failed (12 new). Not merged/released.
+
 **Next:**
-1. Phase 7: Analytics login from Odoo (SSO like Insight) + GL/TB pull from `bct_prod` by API.
+1. PR 2/3 audit-analytics: migration `tenants.slug` + `users.odoo_uid`; `apps/api/app/odoo_token.py` (same vectors as `athera_analytics/tests`); `POST /sso` (web form → api, jti one-use) + login tab "Odoo" (workspace + login + password → op `verify`); first login creates the user (role from token); engagement button "Tarik dari Odoo" → TB + GL for the period as CSV in `trial-balance` v1 / `general-ledger` v1 columns, upload `source_kind='api'` with SHA-256, mapping confirmed automatically; env `ODOO_<SLUG>_URL/KEY` in api.env; api on compose `default` network. Check: integration tests on throwaway Postgres 17.
+2. PR 3/3 deploy: odoo-shared `v0.6.0`, `-i athera_analytics` on `bct_prod`, audit script `deploy/audit/odoo-tenant.sh bct` (owner, sudo), release audit; e2e: SSO 303, Odoo login 200, pulled TB balances at 43,657,436,517.
 
 **Blockers / questions:**
 - —
