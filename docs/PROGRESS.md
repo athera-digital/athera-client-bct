@@ -21,9 +21,10 @@ Plan and decisions: athera-infra `docs/DECISIONS.md` (2026-12-09, demo client `b
 
 - 2026-12-12 Phase 7 ✅ Analytics: athera-odoo-shared #13 `athera_analytics` (`v0.6.0`, run 48997201178) + audit-analytics #18 (`v0.2.0`, run 48997446018) deployed; owner ran audit `install.sh` + `odoo-tenant.sh bct "PT BCT" /srv/athera/odoo-saas/shared bct_prod`. E2E (live): SSO from `bct_prod` admin → 303 + session, replay refused, `/auth/me` = Administrator BCT / admin / PT BCT / `odoo: true`; Odoo login tab reaches `bct_prod` (wrong password 401); engagement `c653f4df-dc9a-4f5d-9210-6e817672f25e` "PT BCT FY2026 (demo)" pull → TB 39 accounts (balanced, closing 14,400,760,000), GL 2,347 lines / 732 journals, debit = credit = 43,657,436,517 (= seed), both stored with SHA-256 as `api` uploads waiting for mapping.
 
+- 2026-12-13 Owner steps ✅: bct admin password changed by owner; engagement "PT BCT FY2026 (demo)" has the API pull mapped + ingested (GL 2,347 / TB 39), the *Neraca Saldo/Buku Besar (Analytics)* XLSX uploaded via template (TB 39, GL 2,347, status done), account map confirmed, plus 4 raw sales uploads (404/257/257/264 rows) used for the cut-off run `312ecbde` (audit thread). Check: `audit_prod.uploads` for engagement `c653f4df…` → 11 uploads, all mapped ones `done`/`ingested`.
+
 **Next:**
-1. Owner: confirm the mapping of the two pulled uploads (engagement "PT BCT FY2026 (demo)" → data tab), try the "Akun Odoo" login tab with the bct admin password, change the bct admin temporary password.
-2. Owner: in bct Odoo → Accounting → Reporting → *Buku Besar & Neraca Saldo*, download *Neraca Saldo (Analytics)* + *Buku Besar (Analytics)* and upload them to the bct engagement (live since 2026-12-13, odoo-shared `v0.7.0`; shell check TB 39 accounts, GL 2,347 lines, Dr = Cr = 43,657,436,517).
+- — (demo client complete; no open Claude step)
 
 **Blockers / questions:**
 - —
